@@ -1,4 +1,7 @@
-export const socialLinks = [
+import type { SocialLink } from "@/types";
+import { profile } from "./profile";
+
+export const socialLinks: SocialLink[] = [
   {
     id: "linkedin",
     platform: "linkedin",
@@ -13,7 +16,7 @@ export const socialLinks = [
     id: "email",
     platform: "email",
     label: "Email",
-    url: "mailto:kumaramit71644@gmail.com",
+    url: `mailto:${profile.email}`,
     iconKey: "mail",
     placements: ["hero", "contact", "footer"],
     openInNewTab: false,

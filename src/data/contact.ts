@@ -1,4 +1,10 @@
+import type { ContactServiceConfig } from "@/types";
 import { profile } from "./profile";
+
+const form: ContactServiceConfig = {
+  provider: "formspree",
+  endpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT ?? "",
+};
 
 export const contact = {
   email: profile.email,
@@ -9,8 +15,5 @@ export const contact = {
   description:
     "Have an opportunity, a project idea or something you'd like to discuss? Feel free to get in touch.",
 
-  form: {
-    provider: "formspree",
-    endpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT ?? "",
-  },
+  form,
 };

@@ -1,6 +1,7 @@
+import type { Profile } from "@/types";
 import { siteConfig } from "./siteConfig";
 
-export const profile = {
+export const profile: Profile = {
   fullName: "Amit Kumar",
   displayName: "Amit Kumar",
   initials: "AK",
@@ -20,10 +21,52 @@ export const profile = {
     "My experience includes multiplayer networking, Firebase integration, analytics, monetization and hardware communication using Bluetooth Low Energy.",
 
     "I enjoy solving complex technical challenges, improving application performance and continuously exploring new technologies.",
-  ].join("\n\n"),
+  ],
 
   email: "kumaramit71644@gmail.com",
   location: "Delhi, India",
 
   resumePath: siteConfig.assets.resume,
+
+  availability: "unavailable",
+
+  statistics: [
+    {
+      id: "experience",
+      label: "Years of Experience",
+      value: 4,
+      suffix: "+",
+      iconKey: "briefcase",
+    },
+    {
+      id: "platforms",
+      label: "Platforms Supported",
+      value: 2,
+      iconKey: "smartphone",
+    },
+  ],
+
+  strengths: [
+    {
+      id: "problem-solving",
+      title: "Problem Solving",
+      description:
+        "Solving complex gameplay, networking and application challenges through practical technical solutions.",
+      iconKey: "lightbulb",
+    },
+    {
+      id: "scalable-development",
+      title: "Scalable Development",
+      description:
+        "Building reliable, maintainable and reusable systems for games and applications.",
+      iconKey: "layers",
+    },
+    {
+      id: "continuous-learning",
+      title: "Continuous Learning",
+      description:
+        "Continuously exploring technologies and development approaches to improve my technical expertise.",
+      iconKey: "book-open",
+    },
+  ],
 };
