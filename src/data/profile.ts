@@ -69,4 +69,11 @@ export const profile: Profile = {
       iconKey: "book-open",
     },
   ],
+
+  photograph: {
+    src: "images/profile/profile.webp",
+    alt: "Professional portrait of Amit Kumar",
+    width: 900,
+    height: 1200,
+  },
 };

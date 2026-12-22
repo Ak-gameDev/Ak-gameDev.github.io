@@ -1,0 +1,39 @@
+@layer components {
+  .hero-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 4%) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 4%) 1px, transparent 1px);
+
+    background-size: 48px 48px;
+
+    mask-image: linear-gradient(
+      to bottom,
+      black 0%,
+      black 55%,
+      transparent 100%
+    );
+  }
+
+  .hero-glow {
+    background: radial-gradient(
+      ellipse at 78% 42%,
+      rgb(99 102 241 / 18%) 0%,
+      rgb(99 102 241 / 6%) 35%,
+      transparent 70%
+    );
+  }
+
+  @media (max-width: 1023px) {
+    .hero-grid {
+      background-size: 32px 32px;
+    }
+
+    .hero-glow {
+      background: radial-gradient(
+        ellipse at 50% 20%,
+        rgb(99 102 241 / 12%) 0%,
+        transparent 65%
+      );
+    }
+  }
+}

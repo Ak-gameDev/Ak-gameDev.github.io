@@ -12,7 +12,7 @@ export function MainLayout() {
           event.preventDefault();
           document.getElementById("main-content")?.focus();
         }}
-        className="sr-only z-[100] rounded-button bg-primary-hover px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        className="sr-only z-100 rounded-button bg-primary-hover px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
       >
         Skip to main content
       </a>

@@ -1,6 +1,6 @@
 import { Section, SectionTitle } from "@/components/layout";
-import { Card, Badge, NavigationLink } from "@/components/common";
-import { profile } from "@/data/profile";
+import { Card, NavigationLink } from "@/components/common";
+import { HeroSection } from "@/components/sections";
 
 const sections = [
   { id: "about", title: "Behind the work.", eyebrow: "About Me" },
@@ -17,42 +17,7 @@ const sections = [
 export default function HomePage() {
   return (
     <>
-      <Section
-        id="home"
-        spacing="none"
-        className="flex min-h-[calc(100svh-var(--navbar-height))] items-center"
-      >
-        <div className="space-y-6 py-16">
-          <Badge variant="primary">PORTFOLIO DEVELOPMENT</Badge>
-
-          <p className="text-secondary">Hello, I'm</p>
-
-          <h1 className="text-5xl font-bold sm:text-6xl lg:text-7xl">
-            {profile.displayName}
-            <span className="text-accent">.</span>
-          </h1>
-
-          <h2 className="text-2xl text-accent">{profile.designation}</h2>
-
-          <p className="max-w-2xl text-secondary">{profile.introduction}</p>
-
-          <div className="flex flex-wrap gap-4">
-            <NavigationLink
-              target={{ type: "section", sectionId: "projects" }}
-              className="inline-flex min-h-12 items-center rounded-button bg-primary-hover px-6 font-medium text-white"
-            >
-              View My Work
-            </NavigationLink>
-
-            <NavigationLink
-              target={{ type: "section", sectionId: "contact" }}
-              className="inline-flex min-h-12 items-center rounded-button border border-primary px-6 font-medium text-accent"
-            >
-              Contact Me
-            </NavigationLink>
-          </div>
-        </div>
-      </Section>
+      <HeroSection />
 
       {sections.map(({ id, title, eyebrow }, index) => (
         <Section

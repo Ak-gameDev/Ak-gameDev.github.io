@@ -6,3 +6,4 @@ export * from "./TechnologyTag";
 export * from "./Divider";
 export * from "./AvailabilityIndicator";
 export * from "./NavigationLink";
+export * from "./SocialLinks";
