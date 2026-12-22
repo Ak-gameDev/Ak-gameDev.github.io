@@ -1,33 +1,32 @@
-import type { ReactNode, MouseEventHandler } from "react";
+import type { AnchorHTMLAttributes, ReactNode } from "react";
 import { Link } from "react-router-dom";
 
 import type { NavigationTarget } from "@/types";
 import { assetPath } from "@/utils/assetPath";
 import { getSectionPath } from "@/utils/navigationUtils";
 
-interface NavigationLinkProps {
+interface NavigationLinkProps extends Omit<
+  AnchorHTMLAttributes<HTMLAnchorElement>,
+  "href" | "target" | "children" | "download"
+> {
   target: NavigationTarget;
   children: ReactNode;
-  className?: string;
-  onClick?: MouseEventHandler<HTMLAnchorElement>;
   ariaLabel?: string;
 }
 
 export function NavigationLink({
   target,
   children,
-  className,
-  onClick,
   ariaLabel,
+  ...props
 }: NavigationLinkProps) {
   switch (target.type) {
     case "section":
       return (
         <Link
+          {...props}
           to={getSectionPath(target.sectionId)}
-          className={className}
-          onClick={onClick}
-          aria-label={ariaLabel}
+          aria-label={ariaLabel ?? props["aria-label"]}
         >
           {children}
         </Link>
@@ -36,10 +35,9 @@ export function NavigationLink({
     case "route":
       return (
         <Link
+          {...props}
           to={target.path}
-          className={className}
-          onClick={onClick}
-          aria-label={ariaLabel}
+          aria-label={ariaLabel ?? props["aria-label"]}
         >
           {children}
         </Link>
@@ -48,12 +46,11 @@ export function NavigationLink({
     case "external":
       return (
         <a
+          {...props}
           href={target.url}
           target={target.openInNewTab ? "_blank" : undefined}
-          rel={target.openInNewTab ? "noopener noreferrer" : undefined}
-          className={className}
-          onClick={onClick}
-          aria-label={ariaLabel}
+          rel={target.openInNewTab ? "noopener noreferrer" : props.rel}
+          aria-label={ariaLabel ?? props["aria-label"]}
         >
           {children}
         </a>
@@ -62,11 +59,10 @@ export function NavigationLink({
     case "download":
       return (
         <a
+          {...props}
           href={assetPath(target.path)}
           download={target.fileName ?? true}
-          className={className}
-          onClick={onClick}
-          aria-label={ariaLabel}
+          aria-label={ariaLabel ?? props["aria-label"]}
         >
           {children}
         </a>
