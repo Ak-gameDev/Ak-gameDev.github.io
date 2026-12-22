@@ -6,9 +6,12 @@ import "@fontsource-variable/inter";
 
 import "./index.css";
 import App from "./App.tsx";
+import { MotionProvider } from "@/components/animation/MotionProvider";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <MotionProvider>
+      <App />
+    </MotionProvider>
   </StrictMode>,
 );
