@@ -1,17 +1,32 @@
 import { Section, SectionTitle } from "@/components/layout";
 import { Card, NavigationLink } from "@/components/common";
-import { HeroSection } from "@/components/sections";
+import { HeroSection, AboutSection } from "@/components/sections";
 
 const sections = [
-  { id: "about", title: "Behind the work.", eyebrow: "About Me" },
-  { id: "projects", title: "Featured Projects.", eyebrow: "Selected Work" },
-  { id: "skills", title: "My Technical Toolkit.", eyebrow: "Technical Skills" },
+  {
+    id: "projects",
+    title: "Featured Projects.",
+    eyebrow: "Selected Work",
+    number: 2,
+  },
+  {
+    id: "skills",
+    title: "My Technical Toolkit.",
+    eyebrow: "Technical Skills",
+    number: 3,
+  },
   {
     id: "experience",
     title: "Professional Experience.",
     eyebrow: "Career Journey",
+    number: 4,
   },
-  { id: "contact", title: "Let's Build Something.", eyebrow: "Contact" },
+  {
+    id: "contact",
+    title: "Let's Build Something.",
+    eyebrow: "Contact",
+    number: 5,
+  },
 ] as const;
 
 export default function HomePage() {
@@ -19,13 +34,15 @@ export default function HomePage() {
     <>
       <HeroSection />
 
-      {sections.map(({ id, title, eyebrow }, index) => (
+      <AboutSection />
+
+      {sections.map(({ id, title, eyebrow, number }, index) => (
         <Section
           key={id}
           id={id}
           variant={index % 2 === 0 ? "surface" : "default"}
         >
-          <SectionTitle title={title} eyebrow={eyebrow} number={index + 1} />
+          <SectionTitle title={title} eyebrow={eyebrow} number={number} />
 
           <Card className="space-y-4">
             <p className="text-secondary">

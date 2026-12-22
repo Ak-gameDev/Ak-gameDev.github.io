@@ -7,3 +7,4 @@ export * from "./Divider";
 export * from "./AvailabilityIndicator";
 export * from "./NavigationLink";
 export * from "./SocialLinks";
+export * from "./DynamicIcon";
