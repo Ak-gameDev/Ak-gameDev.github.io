@@ -1,4 +1,5 @@
 import { CheckCircle, AlertCircle, Database } from "lucide-react";
+import { technologies, projects, skills, experience } from "@/data";
 
 import { Card, Badge } from "@/components/common";
 import {
@@ -19,6 +20,13 @@ const validation = validateContent({
   projects: sampleProjects,
   skills: sampleSkills,
   experience: sampleExperience,
+});
+
+const productionValidation = validateContent({
+  technologies,
+  projects,
+  skills,
+  experience,
 });
 
 const datasets = [
@@ -75,6 +83,53 @@ export default function DataModelsPreview() {
               >
                 <p className="font-medium text-error">{issue.source}</p>
 
+                <p className="text-sm text-secondary">{issue.message}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
+
+      <Card className="space-y-4">
+        <div className="flex items-center gap-3">
+          {productionValidation.valid ? (
+            <CheckCircle size={24} className="text-success" />
+          ) : (
+            <AlertCircle size={24} className="text-error" />
+          )}
+
+          <h2 className="text-xl">
+            {productionValidation.valid
+              ? "Production content validation passed"
+              : "Production content validation failed"}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {[
+            { label: "Technologies", count: technologies.length },
+            { label: "Skill Categories", count: skills.length },
+            { label: "Experience", count: experience.length },
+            { label: "Projects", count: projects.length },
+          ].map(({ label, count }) => (
+            <div key={label} className="rounded-button bg-surface-elevated p-4">
+              <p className="font-heading text-2xl font-bold text-accent">
+                {count}
+              </p>
+
+              <p className="text-sm text-secondary">{label}</p>
+            </div>
+          ))}
+        </div>
+
+        {!productionValidation.valid && (
+          <ul className="space-y-2">
+            {productionValidation.issues.map((issue, index) => (
+              <li
+                key={`${issue.source}-${index}`}
+                className="rounded-button bg-error/10 p-3"
+              >
+                <p className="font-medium text-error">{issue.source}</p>
                 <p className="text-sm text-secondary">{issue.message}</p>
               </li>
             ))}
