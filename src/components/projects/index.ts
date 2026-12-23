@@ -7,3 +7,4 @@ export * from "./ProjectFilters";
 export * from "./ProjectResultsSummary";
 export * from "./ProjectGrid";
 export * from "./ProjectFilterEmptyState";
+export * from "./details";
