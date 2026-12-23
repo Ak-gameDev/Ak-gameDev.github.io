@@ -6,22 +6,8 @@ import {
   AboutSection,
   FeaturedProjectsSection,
   SkillsSection,
+  ExperienceSection,
 } from "@/components/sections";
-
-const sections = [
-  {
-    id: "experience",
-    title: "Professional Experience.",
-    eyebrow: "Career Journey",
-    number: 4,
-  },
-  {
-    id: "contact",
-    title: "Let's Build Something.",
-    eyebrow: "Contact",
-    number: 5,
-  },
-] as const;
 
 export default function HomePage() {
   return (
@@ -34,25 +20,22 @@ export default function HomePage() {
 
       <SkillsSection />
 
-      {sections.map((section) => (
-        <Section
-          key={section.id}
-          id={section.id}
-          variant={section.id === "experience" ? "surface" : "default"}
-        >
-          <SectionTitle
-            title={section.title}
-            eyebrow={section.eyebrow}
-            number={section.number}
-          />
+      <ExperienceSection />
 
-          <Card>
-            <p className="text-secondary">
-              This section will be implemented in an upcoming development step.
-            </p>
-          </Card>
-        </Section>
-      ))}
+      <Section id="contact" variant="default">
+        <SectionTitle
+          number={5}
+          eyebrow="Contact"
+          title="Let's Build Something"
+          accent="."
+        />
+
+        <Card>
+          <p className="text-secondary">
+            This section will be implemented in an upcoming development step.
+          </p>
+        </Card>
+      </Section>
     </>
   );
 }
