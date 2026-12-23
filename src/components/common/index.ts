@@ -8,3 +8,4 @@ export * from "./AvailabilityIndicator";
 export * from "./NavigationLink";
 export * from "./SocialLinks";
 export * from "./DynamicIcon";
+export * from "./TechnologyIcon";
