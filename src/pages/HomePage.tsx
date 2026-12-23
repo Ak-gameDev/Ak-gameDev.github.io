@@ -1,14 +1,12 @@
 import { Section, SectionTitle } from "@/components/layout";
-import { Card, NavigationLink } from "@/components/common";
-import { HeroSection, AboutSection } from "@/components/sections";
+import { Card } from "@/components/common";
+import {
+  HeroSection,
+  AboutSection,
+  FeaturedProjectsSection,
+} from "@/components/sections";
 
 const sections = [
-  {
-    id: "projects",
-    title: "Featured Projects.",
-    eyebrow: "Selected Work",
-    number: 2,
-  },
   {
     id: "skills",
     title: "My Technical Toolkit.",
@@ -36,11 +34,13 @@ export default function HomePage() {
 
       <AboutSection />
 
+      <FeaturedProjectsSection />
+
       {sections.map(({ id, title, eyebrow, number }, index) => (
         <Section
           key={id}
           id={id}
-          variant={index % 2 === 0 ? "surface" : "default"}
+          variant={index % 2 === 0 ? "default" : "surface"}
         >
           <SectionTitle title={title} eyebrow={eyebrow} number={number} />
 
@@ -48,15 +48,6 @@ export default function HomePage() {
             <p className="text-secondary">
               This section will be implemented in an upcoming development step.
             </p>
-
-            {id === "projects" && (
-              <NavigationLink
-                target={{ type: "route", path: "/projects" }}
-                className="inline-flex font-medium text-accent hover:underline"
-              >
-                Explore All Projects
-              </NavigationLink>
-            )}
           </Card>
         </Section>
       ))}
