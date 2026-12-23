@@ -1,51 +1,83 @@
-import { Section, SectionTitle } from "@/components/layout";
-import { Card, NavigationLink } from "@/components/common";
-import { getAllProjects } from "@/utils/projectUtils";
+import { useMemo } from "react";
+
+import { AnimatedReveal, PageTransition } from "@/components/animation";
+import { Section } from "@/components/layout";
+import {
+  ProjectEmptyState,
+  ProjectFilterEmptyState,
+  ProjectFilters,
+  ProjectGrid,
+  ProjectResultsSummary,
+  ProjectsPageHeader,
+} from "@/components/projects";
+
+import { siteConfig } from "@/data/siteConfig";
+import { useProjectFilters } from "@/hooks/useProjectFilters";
+
+import { getAllProjects, getProjectFilterLabel } from "@/utils/projectUtils";
 
 export default function ProjectsPage() {
-  const projects = getAllProjects();
+  const projects = useMemo(() => getAllProjects(), []);
+
+  const filtersEnabled = siteConfig.features.projectFilters;
+
+  const {
+    activeFilter,
+    filterOptions,
+    filteredProjects,
+    totalCount,
+    filteredCount,
+    hasActiveFilter,
+    selectFilter,
+    resetFilters,
+  } = useProjectFilters(projects);
+
+  const visibleProjects = filtersEnabled ? filteredProjects : projects;
+  const visibleCount = filtersEnabled ? filteredCount : totalCount;
 
   return (
-    <Section>
-      <SectionTitle
-        title="All Projects."
-        eyebrow="Portfolio"
-        description="Explore my professional projects, personal work and development experiments."
-      />
+    <PageTransition>
+      <Section variant="default" aria-labelledby="projects-page-heading">
+        <div className="space-y-10 lg:space-y-12">
+          <ProjectsPageHeader />
 
-      {projects.length === 0 ? (
-        <Card className="space-y-4 text-center">
-          <h2 className="text-2xl">Projects Coming Soon</h2>
+          <div className="border-t border-border pt-8">
+            {totalCount === 0 ? (
+              <AnimatedReveal direction="up" trigger="mount">
+                <ProjectEmptyState />
+              </AnimatedReveal>
+            ) : (
+              <div className="space-y-6">
+                {filtersEnabled && (
+                  <ProjectFilters
+                    options={filterOptions}
+                    activeFilter={activeFilter}
+                    onFilterChange={selectFilter}
+                  />
+                )}
 
-          <p className="text-secondary">
-            Project case studies are currently being prepared.
-          </p>
+                <ProjectResultsSummary
+                  filteredCount={visibleCount}
+                  totalCount={totalCount}
+                  hasActiveFilter={filtersEnabled && hasActiveFilter}
+                  onReset={resetFilters}
+                />
 
-          <NavigationLink
-            target={{ type: "section", sectionId: "home" }}
-            className="inline-flex text-accent hover:underline"
-          >
-            Return to Homepage
-          </NavigationLink>
-        </Card>
-      ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <Card key={project.id} className="space-y-4">
-              <h2 className="text-xl">{project.title}</h2>
+                <div className="relative">
+                  <ProjectGrid projects={visibleProjects} />
 
-              <p className="text-secondary">{project.shortDescription}</p>
-
-              <NavigationLink
-                target={{ type: "route", path: `/projects/${project.slug}` }}
-                className="inline-flex text-accent hover:underline"
-              >
-                View Project
-              </NavigationLink>
-            </Card>
-          ))}
+                  {visibleProjects.length === 0 && (
+                    <ProjectFilterEmptyState
+                      categoryLabel={getProjectFilterLabel(activeFilter)}
+                      onReset={resetFilters}
+                    />
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
-      )}
-    </Section>
+      </Section>
+    </PageTransition>
   );
 }

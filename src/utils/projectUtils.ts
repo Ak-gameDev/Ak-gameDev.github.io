@@ -1,7 +1,12 @@
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/siteConfig";
 
-import type { Project, ProjectCategory } from "@/types";
+import type {
+  Project,
+  ProjectCategory,
+  ProjectFilter,
+  ProjectFilterOption,
+} from "@/types";
 
 function compareProjects(first: Project, second: Project): number {
   return (
@@ -72,4 +77,71 @@ export function getProjectCategoryLabel(category: ProjectCategory): string {
   };
 
   return labels[category];
+}
+
+const projectCategoryOrder: readonly ProjectCategory[] = [
+  "professional",
+  "personal",
+  "tool",
+  "open-source",
+  "prototype",
+];
+
+const projectFilterLabels: Record<ProjectFilter, string> = {
+  all: "All",
+  professional: "Professional",
+  personal: "Personal",
+  tool: "Developer Tools",
+  "open-source": "Open Source",
+  prototype: "Prototypes",
+};
+
+export function getProjectFilterLabel(filter: ProjectFilter): string {
+  return projectFilterLabels[filter];
+}
+
+export function isProjectFilter(value: string | null): value is ProjectFilter {
+  return (
+    value === "all" ||
+    projectCategoryOrder.some((category) => category === value)
+  );
+}
+
+export function filterProjects(
+  projectList: readonly Project[],
+  filter: ProjectFilter,
+): Project[] {
+  if (filter === "all") {
+    return [...projectList];
+  }
+
+  return projectList.filter((project) => project.category === filter);
+}
+
+export function getProjectFilterOptions(
+  projectList: readonly Project[],
+): ProjectFilterOption[] {
+  const options: ProjectFilterOption[] = [
+    {
+      value: "all",
+      label: getProjectFilterLabel("all"),
+      count: projectList.length,
+    },
+  ];
+
+  projectCategoryOrder.forEach((category) => {
+    const count = projectList.filter(
+      (project) => project.category === category,
+    ).length;
+
+    if (count > 0) {
+      options.push({
+        value: category,
+        label: getProjectFilterLabel(category),
+        count,
+      });
+    }
+  });
+
+  return options;
 }

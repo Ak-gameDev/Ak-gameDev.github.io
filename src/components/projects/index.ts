@@ -2,3 +2,8 @@ export * from "./ProjectCard";
 export * from "./ProjectMedia";
 export * from "./ProjectTechnologies";
 export * from "./ProjectEmptyState";
+export * from "./ProjectsPageHeader";
+export * from "./ProjectFilters";
+export * from "./ProjectResultsSummary";
+export * from "./ProjectGrid";
+export * from "./ProjectFilterEmptyState";

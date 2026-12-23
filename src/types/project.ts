@@ -79,3 +79,11 @@ export interface Project {
 
   links?: ProjectLink[];
 }
+
+export type ProjectFilter = "all" | ProjectCategory;
+
+export interface ProjectFilterOption {
+  value: ProjectFilter;
+  label: string;
+  count: number;
+}

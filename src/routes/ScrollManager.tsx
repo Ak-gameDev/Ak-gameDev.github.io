@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
 import { isSectionId } from "@/utils/navigationUtils";
@@ -6,21 +6,31 @@ import { isSectionId } from "@/utils/navigationUtils";
 export function ScrollManager() {
   const { pathname, search, key } = useLocation();
 
+  const previousPathname = useRef<string | null>(null);
+
   useEffect(() => {
-    const params = new URLSearchParams(search);
-    const section = params.get("section");
+    const isPageChange = previousPathname.current !== pathname;
 
-    const frameId = window.requestAnimationFrame(() => {
-      if (pathname === "/" && isSectionId(section)) {
-        const element = document.getElementById(section);
+    previousPathname.current = pathname;
 
-        if (element) {
-          const reducedMotion = window.matchMedia(
+    if (pathname !== "/" && !isPageChange) {
+      return;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      const params = new URLSearchParams(search);
+      const sectionId = params.get("section");
+
+      if (pathname === "/" && isSectionId(sectionId)) {
+        const section = document.getElementById(sectionId);
+
+        if (section) {
+          const prefersReducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)",
           ).matches;
 
-          element.scrollIntoView({
-            behavior: reducedMotion ? "instant" : "smooth",
+          section.scrollIntoView({
+            behavior: prefersReducedMotion ? "instant" : "smooth",
             block: "start",
           });
 
@@ -35,7 +45,9 @@ export function ScrollManager() {
       });
     });
 
-    return () => window.cancelAnimationFrame(frameId);
+    return () => {
+      window.cancelAnimationFrame(frame);
+    };
   }, [pathname, search, key]);
 
   return null;
