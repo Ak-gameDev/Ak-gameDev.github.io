@@ -1,5 +1,9 @@
 import { Outlet } from "react-router-dom";
 
+import { BackToTop } from "@/components/common";
+
+import { siteConfig } from "@/data/siteConfig";
+
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 
@@ -10,9 +14,10 @@ export function MainLayout() {
         href="#main-content"
         onClick={(event) => {
           event.preventDefault();
+
           document.getElementById("main-content")?.focus();
         }}
-        className="sr-only z-100 rounded-button bg-primary-hover px-4 py-3 text-white focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-button focus:bg-primary-hover focus:px-4 focus:py-3 focus:text-white"
       >
         Skip to main content
       </a>
@@ -24,6 +29,8 @@ export function MainLayout() {
       </main>
 
       <Footer />
+
+      {siteConfig.features.backToTop && <BackToTop />}
     </div>
   );
 }

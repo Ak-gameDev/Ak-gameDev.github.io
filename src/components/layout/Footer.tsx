@@ -1,44 +1,27 @@
 import { Container } from "./Container";
-import { NavigationLink } from "@/components/common";
-import { profile } from "@/data/profile";
-import { getNavigationItems } from "@/utils/navigationUtils";
+
+import {
+  FooterBrand,
+  FooterNavigation,
+  FooterResources,
+  FooterBottom,
+} from "./footer-components";
 
 export function Footer() {
-  const items = getNavigationItems("footer");
-
   return (
     <footer className="border-t border-border bg-surface">
-      <Container className="space-y-8 py-10">
-        <div className="space-y-2">
-          <p className="font-heading text-xl font-bold">
-            {profile.displayName}
-            <span className="text-accent">.</span>
-          </p>
+      <Container className="space-y-10 py-10 lg:space-y-12 lg:py-16">
+        <div className="grid min-w-0 grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
+          <div className="min-w-0 sm:col-span-2 lg:col-span-1">
+            <FooterBrand />
+          </div>
 
-          <p className="text-sm text-secondary">{profile.designation}</p>
+          <FooterNavigation />
+
+          <FooterResources />
         </div>
 
-        <nav
-          aria-label="Footer navigation"
-          className="flex flex-wrap gap-x-6 gap-y-3"
-        >
-          {items.map((item) => (
-            <NavigationLink
-              key={item.id}
-              target={item.target}
-              className="text-sm text-secondary transition-colors hover:text-accent"
-            >
-              {item.label}
-            </NavigationLink>
-          ))}
-        </nav>
-
-        <div className="border-t border-border pt-6">
-          <p className="text-sm text-secondary">
-            © {new Date().getFullYear()} {profile.fullName}. All rights
-            reserved.
-          </p>
-        </div>
+        <FooterBottom />
       </Container>
     </footer>
   );

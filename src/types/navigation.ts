@@ -1,7 +1,7 @@
 export type SectionId =
   "home" | "about" | "projects" | "skills" | "experience" | "contact";
 
-export type PageRoute = "/" | "/projects" | `/projects/${string}`;
+export type PageRoute = "/" | "/projects" | `/projects/${string}` | "/privacy";
 
 export type NavigationPlacement = "navbar" | "mobile" | "footer";
 
