@@ -8,11 +8,14 @@ import ProjectDetailsPage from "@/pages/ProjectDetailsPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 
 import { ScrollManager } from "./ScrollManager";
+import { PageMetadataManager } from "./PageMetadataManager";
 
 export default function AppRouter() {
   return (
     <HashRouter>
       <ScrollManager />
+
+      <PageMetadataManager />
 
       <Routes>
         <Route element={<MainLayout />}>

@@ -22,6 +22,6 @@ export const siteConfig = {
     projectDetails: true,
     contactForm: true,
     backToTop: true,
-    availabilityIndicator: true,
+    availabilityIndicator: false,
   },
 } as const;

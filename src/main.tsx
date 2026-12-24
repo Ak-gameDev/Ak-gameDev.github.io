@@ -8,10 +8,14 @@ import "./index.css";
 import App from "./App.tsx";
 import { MotionProvider } from "@/components/animation/MotionProvider";
 
+import { ErrorBoundary } from "@/components/system";
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <MotionProvider>
-      <App />
-    </MotionProvider>
+    <ErrorBoundary>
+      <MotionProvider>
+        <App />
+      </MotionProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

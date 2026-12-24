@@ -10,6 +10,8 @@ import { cn } from "@/utils/cn";
 import { ProjectMedia } from "./ProjectMedia";
 import { ProjectTechnologies } from "./ProjectTechnologies";
 
+import { siteConfig } from "@/data/siteConfig";
+
 interface ProjectCardProps {
   project: Project;
   variant?: "featured" | "standard";
@@ -78,20 +80,18 @@ export function ProjectCard({
             maxVisible={isFeatured ? 8 : 5}
           />
 
-          <div className="mt-auto border-t border-border pt-4">
-            <NavigationLink
-              target={{ type: "route", path: `/projects/${project.slug}` }}
-              ariaLabel={`View case study for ${project.title}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-button text-sm font-medium text-accent transition-colors duration-200 hover:text-foreground"
-            >
-              View Case Study
-              <ArrowUpRight
-                size={18}
-                aria-hidden="true"
-                className="transition-transform duration-250 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-              />
-            </NavigationLink>
-          </div>
+          {siteConfig.features.projectDetails && (
+            <div className="mt-auto border-t border-border pt-4">
+              <NavigationLink
+                target={{ type: "route", path: `/projects/${project.slug}` }}
+                ariaLabel={`View case study for ${project.title}`}
+                className="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-accent transition-colors hover:text-foreground"
+              >
+                View Case Study
+                <ArrowUpRight size={18} aria-hidden="true" />
+              </NavigationLink>
+            </div>
+          )}
         </div>
       </Card>
     </article>

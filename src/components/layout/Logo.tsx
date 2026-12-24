@@ -67,9 +67,6 @@ export function Logo({
           )}
         >
           {name}
-          <span className="text-accent" aria-hidden="true">
-            .
-          </span>
         </span>
       )}
     </span>

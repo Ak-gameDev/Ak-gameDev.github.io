@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+
 import { useLocation } from "react-router-dom";
 
 import { isSectionId } from "@/utils/navigationUtils";
@@ -11,30 +12,32 @@ export function ScrollManager() {
   useEffect(() => {
     const isPageChange = previousPathname.current !== pathname;
 
-    previousPathname.current = pathname;
-
     if (pathname !== "/" && !isPageChange) {
       return;
     }
 
-    const frame = window.requestAnimationFrame(() => {
-      const params = new URLSearchParams(search);
-      const sectionId = params.get("section");
+    const frameId = window.requestAnimationFrame(() => {
+      previousPathname.current = pathname;
 
-      if (pathname === "/" && isSectionId(sectionId)) {
-        const section = document.getElementById(sectionId);
+      const shouldReduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
 
-        if (section) {
-          const prefersReducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)",
-          ).matches;
+      if (pathname === "/") {
+        const section = new URLSearchParams(search).get("section");
 
-          section.scrollIntoView({
-            behavior: prefersReducedMotion ? "instant" : "smooth",
-            block: "start",
-          });
+        if (isSectionId(section)) {
+          const target = document.getElementById(section);
 
-          return;
+          if (target) {
+            target.scrollIntoView({
+              behavior:
+                shouldReduceMotion || isPageChange ? "instant" : "smooth",
+              block: "start",
+            });
+
+            return;
+          }
         }
       }
 
@@ -46,7 +49,7 @@ export function ScrollManager() {
     });
 
     return () => {
-      window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(frameId);
     };
   }, [pathname, search, key]);
 

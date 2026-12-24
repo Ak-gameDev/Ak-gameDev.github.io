@@ -6,3 +6,4 @@ export * from "./experience";
 export * from "./social";
 export * from "./navigation";
 export * from "./contact";
+export * from "./metadata";
