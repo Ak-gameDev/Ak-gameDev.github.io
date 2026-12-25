@@ -74,6 +74,7 @@ export const skills: SkillCategory[] = [
     technologyIds: [
       "android",
       "ios",
+      "windows",
       "google-signin",
       "facebook-signin",
       "ai-integration",

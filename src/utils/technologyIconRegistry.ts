@@ -1,4 +1,5 @@
 import type { ElementType } from "react";
+import { FaWindows } from "react-icons/fa";
 
 import {
   SiUnity,
@@ -56,6 +57,7 @@ const technologyIconRegistry: Readonly<
 
   android: { icon: SiAndroid, color: "#3DDC84" },
   apple: { icon: SiApple, color: "#FAFAFA" },
+  windows: { icon: FaWindows, color: "#0078D4" },
   google: { icon: SiGoogle, color: "#60A5FA" },
   facebook: { icon: SiFacebook, color: "#60A5FA" },
 

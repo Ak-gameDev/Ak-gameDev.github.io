@@ -4,7 +4,7 @@ export const experience: Experience[] = [
   {
     id: "chetu",
     company: "Chetu India Pvt Ltd",
-    designation: "Unity Game Developer",
+    designation: "Software Engineer (Unity)",
     location: "Noida, Uttar Pradesh, India",
 
     companyLogo: {
@@ -31,7 +31,7 @@ export const experience: Experience[] = [
   {
     id: "madovergames",
     company: "MadOverGames",
-    designation: "Unity Game Developer",
+    designation: "Game Developer",
     location: "Mohali, Punjab, India",
 
     companyLogo: {
@@ -58,7 +58,7 @@ export const experience: Experience[] = [
   {
     id: "deftsoft",
     company: "DeftSoft",
-    designation: "Jr. Unity Game Developer",
+    designation: "Unity 3D Game Developer",
     location: "Mohali, Punjab, India",
 
     companyLogo: {

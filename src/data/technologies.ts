@@ -63,6 +63,7 @@ export const technologies: Technology[] = [
   // Platforms
   { id: "android", name: "Android", iconKey: "android", color: "#3DDC84" },
   { id: "ios", name: "iOS", iconKey: "apple", color: "#FFFFFF" },
+  { id: "windows", name: "Windows", iconKey: "windows", color: "#0078D4" },
 
   // Integrations
   { id: "google-signin", name: "Google Sign-In", iconKey: "google" },
