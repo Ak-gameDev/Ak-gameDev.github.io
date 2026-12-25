@@ -32,10 +32,10 @@ export function CompanyLogo({ company, logo, className }: CompanyLogoProps) {
           alt={logo?.alt ?? `${company} logo`}
           loading="lazy"
           decoding="async"
-          width={64}
-          height={64}
+          width={logo?.height ?? 64}
+          height={logo?.width ?? 64}
           onError={() => setFailedSource(source)}
-          className="h-full w-full object-contain p-2"
+          className="relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-surface-elevated"
         />
       ) : (
         <Building2 size={28} className="text-accent" aria-hidden="true" />

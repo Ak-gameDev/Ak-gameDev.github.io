@@ -26,7 +26,6 @@ export function ExperienceSection() {
           number={4}
           eyebrow="Career Journey"
           title="Professional Experience"
-          accent="."
           description="My professional journey, technical contributions and growth as a developer."
           headingId="experience-heading"
         />

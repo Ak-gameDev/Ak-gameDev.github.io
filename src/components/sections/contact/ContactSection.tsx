@@ -20,7 +20,6 @@ export function ContactSection() {
           number={5}
           eyebrow="Contact"
           title={heading}
-          accent="."
           description={contact.description}
           headingId="contact-heading"
         />

@@ -7,6 +7,10 @@ export const experience: Experience[] = [
     designation: "Unity Game Developer",
     location: "Noida, Uttar Pradesh, India",
 
+    companyLogo: {
+      src: "images/companies/chetu.webp",
+    },
+
     period: {
       startDate: "2026-05",
       endDate: "2026-11",
@@ -30,6 +34,10 @@ export const experience: Experience[] = [
     designation: "Unity Game Developer",
     location: "Mohali, Punjab, India",
 
+    companyLogo: {
+      src: "images/companies/madovergames.webp",
+    },
+
     period: {
       startDate: "2024-11",
       endDate: "2026-05",
@@ -52,6 +60,10 @@ export const experience: Experience[] = [
     company: "DeftSoft",
     designation: "Jr. Unity Game Developer",
     location: "Mohali, Punjab, India",
+
+    companyLogo: {
+      src: "images/companies/deftsoft.webp",
+    },
 
     period: {
       startDate: "2022-06",

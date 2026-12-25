@@ -14,7 +14,7 @@ export type Platform =
 
 export interface ImageAsset {
   src: string;
-  alt: string;
+  alt?: string;
   caption?: string;
   width?: number;
   height?: number;

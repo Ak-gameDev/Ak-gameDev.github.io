@@ -27,7 +27,6 @@ export function AboutSection() {
           number={1}
           eyebrow="About Me"
           title="Behind the work"
-          accent="."
           description="My journey, professional experience and approach to building digital experiences."
           headingId="about-heading"
         />

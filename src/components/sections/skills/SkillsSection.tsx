@@ -38,7 +38,6 @@ export function SkillsSection() {
           number={3}
           eyebrow="Technical Skills"
           title="My Technical Toolkit"
-          accent="."
           description="Technologies, tools and engineering practices behind my work."
           headingId="skills-heading"
         />

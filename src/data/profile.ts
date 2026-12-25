@@ -28,7 +28,7 @@ export const profile: Profile = {
 
   resumePath: siteConfig.assets.resume,
 
-  availability: "unavailable",
+  availability: "available",
 
   statistics: [
     {
@@ -41,7 +41,7 @@ export const profile: Profile = {
     {
       id: "platforms",
       label: "Platforms Supported",
-      value: 2,
+      value: 3,
       iconKey: "smartphone",
     },
   ],

@@ -43,7 +43,6 @@ export function HeroContent() {
       >
         <h1 className="font-heading text-[clamp(2.5rem,6vw,5rem)] leading-[1.05] font-bold tracking-tight text-foreground">
           {profile.displayName}
-          <span className="text-accent">.</span>
         </h1>
       </AnimatedReveal>
 

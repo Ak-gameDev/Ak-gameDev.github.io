@@ -25,7 +25,6 @@ export function FeaturedProjectsSection() {
           number={2}
           eyebrow="Selected Work"
           title="Featured Projects"
-          accent="."
           description="A selection of my game development and engineering work, highlighting technical challenges, solutions and professional contributions."
           headingId="featured-projects-heading"
         />
