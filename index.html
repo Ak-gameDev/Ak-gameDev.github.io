@@ -68,6 +68,68 @@
       name="twitter:description"
       content="Explore my game development portfolio, professional experience, Unity projects and technical expertise."
     />
+
+    <!-- Structured Data / JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://ak-gamedev.github.io/#website",
+            "url": "https://ak-gamedev.github.io/",
+            "name": "Amit Kumar Portfolio",
+            "description": "Professional portfolio of Amit Kumar, a Unity Game Developer.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://ak-gamedev.github.io/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://ak-gamedev.github.io/#profilepage",
+            "url": "https://ak-gamedev.github.io/",
+            "name": "Amit Kumar | Unity Game Developer",
+            "description": "Professional profile, game development projects, technical skills and career experience of Amit Kumar.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://ak-gamedev.github.io/#website"
+            },
+            "mainEntity": {
+              "@id": "https://ak-gamedev.github.io/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ak-gamedev.github.io/#person",
+            "name": "Amit Kumar",
+            "url": "https://ak-gamedev.github.io/",
+            "jobTitle": "Unity Game Developer",
+            "description": "Unity Game Developer specializing in C#, 2D and 3D game development, real-time multiplayer systems and cross-platform mobile applications.",
+            "image": "https://ak-gamedev.github.io/images/profile/profile.webp",
+            "sameAs": ["https://www.linkedin.com/in/amit-kumar-897067235"],
+            "knowsAbout": [
+              "Unity",
+              "C#",
+              "Game Development",
+              "2D Game Development",
+              "3D Game Development",
+              "Mobile Game Development",
+              "Multiplayer Game Development",
+              "Firebase",
+              "Socket.IO",
+              "Bluetooth Low Energy",
+              "Performance Optimization",
+              "Game Analytics",
+              "Game Monetization"
+            ],
+            "mainEntityOfPage": {
+              "@id": "https://ak-gamedev.github.io/#profilepage"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
 
   <body>
