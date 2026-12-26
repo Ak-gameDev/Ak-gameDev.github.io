@@ -9,6 +9,7 @@ export const experience: Experience[] = [
 
     companyLogo: {
       src: "images/companies/chetu.webp",
+      alt: "Chetu company logo",
     },
 
     period: {
@@ -36,6 +37,7 @@ export const experience: Experience[] = [
 
     companyLogo: {
       src: "images/companies/madovergames.webp",
+      alt: "Madovergames company logo",
     },
 
     period: {
@@ -63,6 +65,7 @@ export const experience: Experience[] = [
 
     companyLogo: {
       src: "images/companies/deftsoft.webp",
+      alt: "Deftsoft company logo",
     },
 
     period: {
