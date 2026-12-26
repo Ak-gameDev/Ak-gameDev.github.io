@@ -10,6 +10,7 @@ import { formatPageTitle } from "@/utils/metadataUtils";
 import { getProjectBySlug } from "@/utils/projectUtils";
 
 function getPageMetadata(pathname: string): PageMetadata {
+  // Homepage
   if (pathname === "/") {
     return {
       title: siteConfig.title,
@@ -17,6 +18,7 @@ function getPageMetadata(pathname: string): PageMetadata {
     };
   }
 
+  // All Projects Page
   if (pathname === "/projects" || pathname === "/projects/") {
     return {
       title: formatPageTitle("Projects"),
@@ -24,20 +26,25 @@ function getPageMetadata(pathname: string): PageMetadata {
     };
   }
 
+  // Project Details Page
   const projectMatch = matchPath("/projects/:slug", pathname);
 
   if (projectMatch?.params.slug && siteConfig.features.projectDetails) {
     const project = getProjectBySlug(projectMatch.params.slug);
 
     if (project) {
+      const previewImage = project.coverImage ?? project.thumbnail;
+
       return {
         title: formatPageTitle(project.title),
         description: project.shortDescription,
-        image: project.coverImage?.src ?? project.thumbnail.src,
+        image: previewImage.src,
+        imageAlt: previewImage.alt,
       };
     }
   }
 
+  // Not Found Page
   return {
     title: formatPageTitle("Page Not Found"),
     description: "The requested portfolio page could not be found.",
