@@ -24,4 +24,6 @@ export const siteConfig = {
     backToTop: true,
     availabilityIndicator: false,
   },
+
+  url: "https://ak-gamedev.github.io/",
 } as const;
