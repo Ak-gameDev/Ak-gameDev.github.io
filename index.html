@@ -1,11 +1,137 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- Document Configuration -->
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
+
+    <!-- Primary SEO Metadata -->
+    <title>Amit Kumar | Unity Game Developer</title>
+
+    <meta
+      name="description"
+      content="Amit Kumar is a Unity Game Developer specializing in C#, 2D and 3D games, real-time multiplayer systems and cross-platform mobile applications."
+    />
+
+    <meta name="author" content="Amit Kumar" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://ak-gamedev.github.io/" />
+
+    <!-- Browser Appearance -->
+    <meta name="theme-color" content="#09090B" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Amit Kumar Portfolio" />
+    <meta property="og:title" content="Amit Kumar | Unity Game Developer" />
+
+    <meta
+      property="og:description"
+      content="Explore my game development portfolio, professional experience, Unity projects and technical expertise."
+    />
+
+    <meta property="og:url" content="https://ak-gamedev.github.io/" />
+
+    <!-- Twitter / X Metadata -->
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta
+      name="twitter:image"
+      content="https://ak-gamedev.github.io/images/social/portfolio-preview.png"
+    />
+
+    <meta
+      name="twitter:image:alt"
+      content="Amit Kumar - Unity Game Developer Portfolio"
+    />
+    <meta name="twitter:title" content="Amit Kumar | Unity Game Developer" />
+
+    <meta
+      property="og:image"
+      content="https://ak-gamedev.github.io/images/social/portfolio-preview.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta
+      property="og:image:alt"
+      content="Amit Kumar - Unity Game Developer Portfolio"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Explore my game development portfolio, professional experience, Unity projects and technical expertise."
+    />
+
+    <!-- Structured Data / JSON-LD -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://ak-gamedev.github.io/#website",
+            "url": "https://ak-gamedev.github.io/",
+            "name": "Amit Kumar Portfolio",
+            "description": "Professional portfolio of Amit Kumar, a Unity Game Developer.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://ak-gamedev.github.io/#person"
+            }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://ak-gamedev.github.io/#profilepage",
+            "url": "https://ak-gamedev.github.io/",
+            "name": "Amit Kumar | Unity Game Developer",
+            "description": "Professional profile, game development projects, technical skills and career experience of Amit Kumar.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://ak-gamedev.github.io/#website"
+            },
+            "mainEntity": {
+              "@id": "https://ak-gamedev.github.io/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://ak-gamedev.github.io/#person",
+            "name": "Amit Kumar",
+            "url": "https://ak-gamedev.github.io/",
+            "jobTitle": "Unity Game Developer",
+            "description": "Unity Game Developer specializing in C#, 2D and 3D game development, real-time multiplayer systems and cross-platform mobile applications.",
+            "image": "https://ak-gamedev.github.io/images/profile/profile.webp",
+            "sameAs": ["https://www.linkedin.com/in/amit-kumar-897067235"],
+            "knowsAbout": [
+              "Unity",
+              "C#",
+              "Game Development",
+              "2D Game Development",
+              "3D Game Development",
+              "Mobile Game Development",
+              "Multiplayer Game Development",
+              "Firebase",
+              "Socket.IO",
+              "Bluetooth Low Energy",
+              "Performance Optimization",
+              "Game Analytics",
+              "Game Monetization"
+            ],
+            "mainEntityOfPage": {
+              "@id": "https://ak-gamedev.github.io/#profilepage"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
